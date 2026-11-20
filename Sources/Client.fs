@@ -57,7 +57,7 @@ type Client(credential: NetworkCredential) =
 
   /// Sends an SMS message to the underlying account.
   member this.SendMessage(text: string): Result<unit, HttpRequestException> =
-    this.AsyncSendMessage text |> Async.RunSynchronously
+    this.AsyncSendMessage text |> Async.RunSynchronouslyImmediate
 
   /// Releases any resources associated with this object.
   member private _.Dispose(disposing: bool) =
