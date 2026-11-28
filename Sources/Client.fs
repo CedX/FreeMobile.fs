@@ -17,6 +17,9 @@ type Client(credential: NetworkCredential) =
   /// The underlying HTTP client.
   let httpClient = new HttpClient(Timeout = TimeSpan.FromMinutes 1L)
 
+  /// Creates a new client.
+  new (userName: string, password: string) = new Client(NetworkCredential(userName, password))
+
   /// The base URL of the remote API endpoint.
   member val BaseUrl = Uri "https://smsapi.free-mobile.fr/" with get, set
 
@@ -25,9 +28,6 @@ type Client(credential: NetworkCredential) =
 
   /// The user agent string to use when making requests.
   member val UserAgent = $".NET/{Environment.Version} | Belin.FreeMobile.FSharp/{version.ToString 3}" with get, set
-
-  /// Creates a new client.
-  new (userName: string, password: string) = new Client(NetworkCredential(userName, password))
 
   interface IDisposable with
     /// Releases any resources associated with this object.
